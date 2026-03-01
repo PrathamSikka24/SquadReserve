@@ -1,0 +1,14 @@
+[
+  { "id": "u_001", "name": "Rahul Sharma", "phone": "9820112345", "upi": "rahul.sharma@okaxis" },
+  { "id": "u_002", "name": "Priya Menon", "phone": "9178234567", "upi": "priya.m@ybl" },
+  { "id": "u_003", "name": "Arjun Nair", "phone": "9867345678", "upi": "arjun.nair@okicici" },
+  { "id": "u_004", "name": "Neha Kapoor", "phone": "9654456789", "upi": "neha.k@paytm" },
+  { "id": "u_005", "name": "Vikram Rajan", "phone": "9543567890", "upi": "vikram.r@ybl" },
+  { "id": "u_006", "name": "Sneha Iyer", "phone": "9432678901", "upi": "sneha.iyer@okhdfc" },
+  { "id": "u_007", "name": "Karan Mehta", "phone": "9321789012", "upi": "karan.m@okaxis" },
+  { "id": "u_008", "name": "Divya Pillai", "phone": "9210890123", "upi": "divya.p@ybl" },
+  { "id": "u_009", "name": "Rohan Desai", "phone": "9109901234", "upi": "rohan.d@okicici" },
+  { "id": "u_010", "name": "Ananya Singh", "phone": "9998012345", "upi": "ananya.s@paytm" },
+  { "id": "u_011", "name": "Harsh Gupta", "phone": "9887123456", "upi": "harsh.g@okaxis" },
+  { "id": "u_012", "name": "Meera Nambiar", "phone": "9776234567", "upi": "meera.n@ybl" }
+]

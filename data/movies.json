@@ -1,0 +1,100 @@
+[
+  {
+    "id": "movie_001",
+    "title": "Dhurandhar",
+    "language": "Hindi",
+    "genre": "Action / Thriller",
+    "rating": "UA",
+    "duration": "2h 34m",
+    "imdb": "8.2",
+    "poster": "🎬",
+    "description": "A rogue intelligence operative uncovers a conspiracy that runs to the heart of the nation.",
+    "shows": [
+      {
+        "id": "show_001_sat_morning",
+        "date": "Sat, 7 Jun",
+        "time": "10:30 AM",
+        "venue": "PVR: Andheri West, Mumbai",
+        "screen": "Screen 3",
+        "available": 34
+      },
+      {
+        "id": "show_001_sat_evening",
+        "date": "Sat, 7 Jun",
+        "time": "8:30 PM",
+        "venue": "INOX: Malad, Mumbai",
+        "screen": "Screen 1 — 4K Dolby",
+        "available": 18
+      },
+      {
+        "id": "show_001_sun_afternoon",
+        "date": "Sun, 8 Jun",
+        "time": "3:00 PM",
+        "venue": "Cinepolis: Thane",
+        "screen": "Screen 5",
+        "available": 41
+      }
+    ],
+    "seatPrice": 85000
+  },
+  {
+    "id": "movie_002",
+    "title": "Kalki 2898-AD",
+    "language": "Telugu / Hindi",
+    "genre": "Sci-Fi / Mythology",
+    "rating": "U",
+    "duration": "3h 01m",
+    "imdb": "7.8",
+    "poster": "🚀",
+    "description": "A dystopian future. An ancient prophecy. A warrior reborn.",
+    "shows": [
+      {
+        "id": "show_002_sat_morning",
+        "date": "Sat, 7 Jun",
+        "time": "11:00 AM",
+        "venue": "PVR: Juhu, Mumbai",
+        "screen": "IMAX Screen",
+        "available": 22
+      },
+      {
+        "id": "show_002_sat_night",
+        "date": "Sat, 7 Jun",
+        "time": "9:15 PM",
+        "venue": "INOX: BKC, Mumbai",
+        "screen": "Screen 2",
+        "available": 29
+      }
+    ],
+    "seatPrice": 95000
+  },
+  {
+    "id": "movie_003",
+    "title": "Stree 2",
+    "language": "Hindi",
+    "genre": "Horror / Comedy",
+    "rating": "UA",
+    "duration": "2h 15m",
+    "imdb": "8.5",
+    "poster": "👻",
+    "description": "She's back. And this time, she's not alone.",
+    "shows": [
+      {
+        "id": "show_003_sat_afternoon",
+        "date": "Sat, 7 Jun",
+        "time": "1:30 PM",
+        "venue": "Cinepolis: Versova, Mumbai",
+        "screen": "Screen 2",
+        "available": 55
+      },
+      {
+        "id": "show_003_sat_evening",
+        "date": "Sat, 7 Jun",
+        "time": "6:45 PM",
+        "venue": "PVR: Lower Parel",
+        "screen": "Screen 4",
+        "available": 12
+      }
+    ],
+    "seatPrice": 75000
+  }
+]
