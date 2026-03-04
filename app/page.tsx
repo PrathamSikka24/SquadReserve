@@ -1,84 +1,106 @@
-import Link from "next/link";
-import movies from "@/data/movies.json";
+"use client";
 
-export default function Home() {
+import { useState, useEffect } from "react";
+import { TicketCard } from "@/components/TicketCard";
+import type { Ticket, Customer } from "@/types";
+
+type FilterTab = "all" | "pending" | "resolved" | "escalated";
+
+export default function TicketQueuePage() {
+  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [customers, setCustomers] = useState<Record<string, Customer>>({});
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<FilterTab>("all");
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const [ticketsRes, customersRes] = await Promise.all([
+          fetch("/api/tickets"),
+          fetch("/api/customers"),
+        ]);
+        const ticketsData = await ticketsRes.json();
+        const customersData = await customersRes.json();
+
+        setTickets(ticketsData);
+        const customerMap: Record<string, Customer> = {};
+        customersData.forEach((c: Customer) => {
+          customerMap[c.id] = c;
+        });
+        setCustomers(customerMap);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  const filteredTickets =
+    filter === "all"
+      ? tickets
+      : tickets.filter((t) => t.status === filter);
+
+  const pendingCount = tickets.filter((t) => t.status === "pending").length;
+
+  const tabs: { type: FilterTab; label: string }[] = [
+    { type: "all", label: "All" },
+    { type: "pending", label: "Pending" },
+    { type: "resolved", label: "Resolved" },
+    { type: "escalated", label: "Escalated" },
+  ];
+
   return (
-    <main className="min-h-screen bg-gray-950">
-      <header className="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">🎬</span>
-            <h1 className="text-xl font-bold text-red-500">BookMyShow</h1>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-400">📍 Mumbai</span>
-            <span className="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded-full border border-gray-700">
-              Demo Mode
-            </span>
-          </div>
-        </div>
-      </header>
+    <div>
+      <h1 className="text-2xl font-semibold text-white mb-1">
+        Refund Request Queue
+      </h1>
+      <p className="text-gray-400 text-sm mb-6">
+        {pendingCount} pending ticket{pendingCount !== 1 ? "s" : ""}
+      </p>
 
-      <section className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-gray-800">
-        <div className="max-w-5xl mx-auto px-6 py-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-3xl font-bold mb-2">Now Showing</h2>
-              <p className="text-gray-400">Book tickets · Split with friends · Zero float risk</p>
-            </div>
-          </div>
-          <div className="mt-6 bg-gradient-to-r from-red-950/60 to-orange-950/40 border border-red-800/50 rounded-2xl p-5 flex items-start gap-4">
-            <span className="text-3xl shrink-0">👥</span>
-            <div>
-              <h3 className="font-bold text-red-300 mb-1">New: Group Buy Holds</h3>
-              <p className="text-gray-300 text-sm">
-                No more fronting money. Select seats for your whole group — each friend pays their
-                own share within 8 minutes. Confirmed = paid. Unpaid seats auto-release.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="flex gap-2 mb-6">
+        {tabs.map((tab) => (
+          <button
+            key={tab.type}
+            onClick={() => setFilter(tab.type)}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              filter === tab.type
+                ? "bg-gray-700 text-white"
+                : "bg-gray-800/50 text-gray-400 hover:text-gray-300 hover:bg-gray-800"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-      <section className="max-w-5xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {movies.map((movie) => (
+      {loading ? (
+        <div className="space-y-4">
+          {[1, 2, 3, 4, 5].map((i) => (
             <div
-              key={movie.id}
-              className="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-gray-600 transition-all hover:translate-y-[-2px] duration-200"
-            >
-              <div className="bg-gradient-to-br from-gray-800 to-gray-900 h-44 flex items-center justify-center text-7xl border-b border-gray-800">
-                {movie.poster}
-              </div>
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="text-lg font-bold leading-tight">{movie.title}</h3>
-                  <span className="bg-yellow-500 text-black text-xs font-bold px-2 py-0.5 rounded shrink-0">
-                    ⭐ {movie.imdb}
-                  </span>
-                </div>
-                <p className="text-gray-400 text-xs mb-1">{movie.genre}</p>
-                <p className="text-gray-500 text-xs mb-1">
-                  {movie.language} · {movie.duration} · {movie.rating}
-                </p>
-                <p className="text-gray-400 text-sm mb-4 line-clamp-2 leading-relaxed">
-                  {movie.description}
-                </p>
-                <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
-                  <span>{movie.shows.length} shows available</span>
-                  <span>From ₹{Math.round((movie.seatPrice - 15000) / 100)}</span>
-                </div>
-                <Link
-                  href={`/movies/${movie.id}`}
-                  className="block w-full bg-red-600 hover:bg-red-500 text-white text-center font-bold py-3 rounded-xl transition-colors"
-                >
-                  Book Ticket
-                </Link>
-              </div>
-            </div>
+              key={i}
+              className="h-24 bg-gray-800/50 rounded-lg animate-pulse"
+            />
           ))}
         </div>
-      </section>
-    </main>
+      ) : (
+        <div className="space-y-4">
+          {filteredTickets.map((ticket) => (
+            <TicketCard
+              key={ticket.id}
+              ticket={ticket}
+              customer={customers[ticket.customerId] ?? null}
+            />
+          ))}
+          {filteredTickets.length === 0 && (
+            <div className="text-center py-12 text-gray-500 border border-gray-700 rounded-lg">
+              No tickets match the selected filter.
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "CUST-001",
+    "name": "Rahul Verma",
+    "karmaScore": 42,
+    "totalOrders": 28,
+    "refundsClaimed": 5,
+    "refundApprovalRate": 60,
+    "accountAgeDays": 180,
+    "tier": "Bronze",
+    "lastRefundDate": "2025-01-10"
+  },
+  {
+    "id": "CUST-002",
+    "name": "Anita Desai",
+    "karmaScore": 88,
+    "totalOrders": 156,
+    "refundsClaimed": 2,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 520,
+    "tier": "Gold",
+    "lastRefundDate": "2024-08-15"
+  },
+  {
+    "id": "CUST-003",
+    "name": "Vikram Singh",
+    "karmaScore": 95,
+    "totalOrders": 420,
+    "refundsClaimed": 1,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 1200,
+    "tier": "Platinum",
+    "lastRefundDate": "2024-03-22"
+  },
+  {
+    "id": "CUST-004",
+    "name": "Priya Mehta",
+    "karmaScore": 94,
+    "totalOrders": 312,
+    "refundsClaimed": 3,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 847,
+    "tier": "Gold",
+    "lastRefundDate": "2024-11-02"
+  },
+  {
+    "id": "CUST-005",
+    "name": "Suresh Patel",
+    "karmaScore": 68,
+    "totalOrders": 89,
+    "refundsClaimed": 4,
+    "refundApprovalRate": 75,
+    "accountAgeDays": 340,
+    "tier": "Silver",
+    "lastRefundDate": "2025-01-08"
+  },
+  {
+    "id": "CUST-006",
+    "name": "Meera Krishnan",
+    "karmaScore": 78,
+    "totalOrders": 234,
+    "refundsClaimed": 2,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 620,
+    "tier": "Gold",
+    "lastRefundDate": "2024-09-12"
+  },
+  {
+    "id": "CUST-007",
+    "name": "Arjun Nair",
+    "karmaScore": 35,
+    "totalOrders": 15,
+    "refundsClaimed": 3,
+    "refundApprovalRate": 33,
+    "accountAgeDays": 90,
+    "tier": "Bronze",
+    "lastRefundDate": "2025-01-12"
+  },
+  {
+    "id": "CUST-008",
+    "name": "Deepa Sharma",
+    "karmaScore": 92,
+    "totalOrders": 380,
+    "refundsClaimed": 1,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 950,
+    "tier": "Platinum",
+    "lastRefundDate": "2024-05-18"
+  },
+  {
+    "id": "CUST-009",
+    "name": "Karthik Reddy",
+    "karmaScore": 55,
+    "totalOrders": 67,
+    "refundsClaimed": 6,
+    "refundApprovalRate": 50,
+    "accountAgeDays": 210,
+    "tier": "Silver",
+    "lastRefundDate": "2025-01-05"
+  },
+  {
+    "id": "CUST-010",
+    "name": "Lakshmi Iyer",
+    "karmaScore": 82,
+    "totalOrders": 198,
+    "refundsClaimed": 2,
+    "refundApprovalRate": 100,
+    "accountAgeDays": 480,
+    "tier": "Gold",
+    "lastRefundDate": "2024-10-20"
+  }
+]

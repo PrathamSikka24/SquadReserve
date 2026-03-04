@@ -1,0 +1,74 @@
+[
+  {
+    "id": "RIDER-001",
+    "name": "Amit S.",
+    "karmaScore": 72,
+    "tamperingStrikes": 0,
+    "totalDeliveries": 2100,
+    "complaintRate": 2.1,
+    "onboardedDays": 580
+  },
+  {
+    "id": "RIDER-002",
+    "name": "Rajesh M.",
+    "karmaScore": 58,
+    "tamperingStrikes": 1,
+    "totalDeliveries": 1450,
+    "complaintRate": 4.8,
+    "onboardedDays": 320
+  },
+  {
+    "id": "RIDER-003",
+    "name": "Sandeep K.",
+    "karmaScore": 65,
+    "tamperingStrikes": 0,
+    "totalDeliveries": 1890,
+    "complaintRate": 3.2,
+    "onboardedDays": 450
+  },
+  {
+    "id": "RIDER-004",
+    "name": "Manoj P.",
+    "karmaScore": 48,
+    "tamperingStrikes": 3,
+    "totalDeliveries": 920,
+    "complaintRate": 5.5,
+    "onboardedDays": 180
+  },
+  {
+    "id": "RIDER-005",
+    "name": "Vijay R.",
+    "karmaScore": 70,
+    "tamperingStrikes": 0,
+    "totalDeliveries": 1650,
+    "complaintRate": 2.8,
+    "onboardedDays": 390
+  },
+  {
+    "id": "RIDER-006",
+    "name": "Prakash T.",
+    "karmaScore": 55,
+    "tamperingStrikes": 2,
+    "totalDeliveries": 1100,
+    "complaintRate": 4.2,
+    "onboardedDays": 260
+  },
+  {
+    "id": "RIDER-007",
+    "name": "Ramesh K.",
+    "karmaScore": 61,
+    "tamperingStrikes": 2,
+    "totalDeliveries": 1840,
+    "complaintRate": 4.2,
+    "onboardedDays": 420
+  },
+  {
+    "id": "RIDER-008",
+    "name": "Ganesh L.",
+    "karmaScore": 80,
+    "tamperingStrikes": 0,
+    "totalDeliveries": 2500,
+    "complaintRate": 1.5,
+    "onboardedDays": 720
+  }
+]
